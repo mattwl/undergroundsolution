@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underground Solution archive</title>
+<meta name="description" content="Fan-made tribute and listening archive for Underground Solution, the Saturday night electronic music show on Perth community station RTRFM 92.1. Sets stand as record spines on a shelf: pick one to see its sleeve, tracklist and hosts, and play it. Includes listener memories and a short sourced history.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#sets">Skip to the sets</a>
+<header class="w top"><a href="index.html">Underground Solution</a><a href="#sets" aria-current=page>Sets</a><a href="artists.html">Artists</a><a href="labels.html">Labels</a><a href="genres.html">Genres</a><a href="#history">History</a></header>
+<main>
+<div class="w intro"><h1>Underground Solution</h1><p>Saturday nights on RTRFM 92.1 in Perth, 1991 to 2025. It shaped the city’s music scene, and it shaped my taste. This is a thank you.</p></div>
+
+<section id="sets" class="w" aria-label="The sets">
+  <div class="tools">
+    <label><span class="sr">Search the sets</span><input id="q" type="search" placeholder="Search artist, track or host" autocomplete="off"></label>
+    <div class="chips" id="chips" role="group" aria-label="Show sets hosted by"></div>
+  </div>
+  <div class="under"><p id="found" role="status"></p><p>Download <a href="data/underground-solution-sets.csv" download>all sets</a> and <a href="data/underground-solution-tracks.csv" download>all tracks</a> (CSV)</p></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+<section id="chosen" class="w" aria-label="Chosen set"></section>
+
+<section class="story" id="history" aria-label="History"><div class="w">
+  <figure><blockquote>“...Mining the frontiers of forward-thinking dance music, from wiley veterans to bedroom producers to the fringes of new movements in electronica.”</blockquote><figcaption>RTRFM, on the show’s 25th birthday <a class="ref" href="#s4" aria-label="Source 4">[4]</a></figcaption></figure>
+  <div class="t">
+    <p>Born in 1991, out of a passion for the underground sounds coming home from London, Underground Solution took root in a city that ran on guitar bands, at a time when music with no lyrics was still “quite weird”. <a class="ref" href="#s2" aria-label="Source 2">[2]</a> <a class="ref" href="#s5" aria-label="Source 5">[5]</a> Ben Stinga put it on RTRFM anyway, first as Strictly Rhythm: three hours every Saturday, with dedications ringing in from the likes of Puff the Magic Mushroom while he counted down the year’s best records. <a class="ref" href="#s3" aria-label="Source 3">[3]</a> <a class="ref" href="#s4" aria-label="Source 4">[4]</a> <a class="ref" href="#s6" aria-label="Source 6">[6]</a></p>
+    <p>Around 1996–97, when internet radio was all but unheard of, the show set up at the Greenwich, in the basement of His Majesty’s Theatre, and went out live until two in the morning, on air and “all over the world via the net”. <a class="ref" href="#s4" aria-label="Source 4">[4]</a> <a class="ref" href="#s9" aria-label="Source 9">[9]</a> <a class="ref" href="#s10" aria-label="Source 10">[10]</a> “We were definitely at the forefront of live streaming,” the venue’s page remembered twenty years on. <a class="ref" href="#s9" aria-label="Source 9">[9]</a> In 1999 Stinga had Detroit’s Eddie “Flashin’” Fowlkes in the studio, for an interview people still talked about two decades later. <a class="ref" href="#s5" aria-label="Source 5">[5]</a> <a class="ref" href="#s11" aria-label="Source 11">[11]</a></p>
+    <p>What Stinga played, he also sold, at his record shop: Purveyor, on the first floor at 142 William Street, later called Complex Records. <a class="ref" href="#s7" aria-label="Source 7">[7]</a> <a class="ref" href="#s8" aria-label="Source 8">[8]</a> <a class="ref" href="#s9" aria-label="Source 9">[9]</a> One of his regulars, from around the age of 20, was Ben Taaffe. About halfway through the show’s life, with Stinga ready to retire, he asked Taaffe to cover a single Saturday. Taaffe had never set foot in a studio. As he tells it, Stinga never came back. <a class="ref" href="#s5" aria-label="Source 5">[5]</a> <a class="ref" href="#s6" aria-label="Source 6">[6]</a></p>
+    <p>It was chaotic. By the hosts’ own telling, the show was nearly taken off air more than once for being too weird, and pushed to go easier and more club-friendly. They wouldn’t budge an inch, and Radiothon after Radiothon, listeners’ pledges kept it alive. <a class="ref" href="#s5" aria-label="Source 5">[5]</a> <a class="ref" href="#s6" aria-label="Source 6">[6]</a> In 2014 Georgia Anne Muldrow and Dudley Perkins took over the studio, rapping and singing live on air. <a class="ref" href="#s5" aria-label="Source 5">[5]</a> <a class="ref" href="#s11" aria-label="Source 11">[11]</a></p>
+    <p>And so it went for 33 years, listeners becoming hosts and hosts passing it on: different crew, same vibe. <a class="ref" href="#s6" aria-label="Source 6">[6]</a> Then, in 2025, it signed off with one last four-hour show, <a class="ref" href="#s1" aria-label="Source 1">[1]</a> and the messages came in.</p>
+  </div>
+</div></section>
+
+<section class="ink" id="listeners"><div class="w said">
+  <h2>What listeners said</h2>
+  <div class="quotes" id="quotes"></div>
+  <div class="last"><button class="btn go" id="finale">Hear the finalé <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l12-7.5z"/></svg></button><a class="btn" href="https://rtrfm.com.au/mixes/33-years-of-underground-solution-the-finale/">Open at RTRFM</a><a class="btn" href="https://rtrfm.com.au/">Support RTRFM</a><div id="sc"></div></div>
+</div></section>
+
+<section class="w crew" id="crew">
+  <div class="split"><h2>The crew</h2><p id="crew-note"></p></div>
+  <ul id="people"></ul>
+</section>
+
+<section class="w src" id="sources"><div>
+  <div><h2>Sources</h2><ol>
+    <li id="s1"><a href="https://rtrfm.com.au/mixes/33-years-of-underground-solution-the-finale/">33 Years of Underground Solution: The Finalé</a>, RTRFM, 26 March 2025</li>
+    <li id="s2"><a href="https://rtrfm.com.au/events/30-years-of-underground-solution/">30 Years of Underground Solution</a>, RTRFM, September 2021</li>
+    <li id="s3"><a href="https://rtrfm.com.au/events/full-frequency-party/">Full Frequency Party</a>, RTRFM, August 2017</li>
+    <li id="s4"><a href="https://rtrfm.com.au/events/25-years-of-underground-solution/">25 Years of Underground Solution</a>, RTRFM, November 2016</li>
+    <li id="s5"><a href="https://rtrfm.com.au/story/thirty-years-of-rtrfm-underground-solution/">Luke Arnold and Ben Taaffe on Breakfast with Taylah</a>, RTRFM, 13 October 2021 (<a href="https://rtrfm.com.au/wp-content/uploads/2024/07/Breakfast-With-Taylah-30-Years-Of-Underground-Solution-13-10-2021.mp3">audio</a>)</li>
+    <li id="s6">The hosts on air, <a href="#set-2022-03-19">19 March 2022</a>, <a href="#set-2022-08-13">13 August 2022</a> and <a href="#set-2023-08-19">19 August 2023</a>, which includes a tape of the show from Christmas Day 1993</li>
+    <li id="s7"><a href="https://hutchosravepage.com/stores.htm">Perth Record Stores Info Page</a>, Hutcho’s Rave Page</li>
+    <li id="s8">Ewan Jansen interview, <a href="http://upfrontandwax.blogspot.com/">Upfront &amp; Wax</a></li>
+    <li id="s9"><a href="#set-greenwich">Live from the Greenwich</a>, 1996–97, including an advert for the shop (<a href="https://www.mixcloud.com/undergroundsolution/underground-solution-saturday-night-underground-live-internet-broadcast-from-the-greenwich-mid-90s/">Mixcloud</a>), and Greenwich &amp; Players on Facebook, 13 July 2016</li>
+    <li id="s10"><a href="https://perthjazzfest.com/event/greenwich-revisited/">Greenwich Revisited</a>, Perth International Jazz Festival, and <a href="https://wayjo.com/kscp18-hmt-dsatm/">Downstairs at the Maj</a>, WAYJO, on the venue</li>
+    <li id="s11">On Mixcloud: <a href="https://www.mixcloud.com/undergroundsolution/underground-solution-1999-07-31-advanced-engines-edition-1-of-4/">Eddie Fowlkes, 31 July 1999</a> and <a href="https://www.mixcloud.com/undergroundsolution/underground-solution-2014-01-25-ft-georgia-anne-muldrow-declaime-dj-romes-takin-ovathaship/">Georgia Anne Muldrow and Declaime, 25 January 2014</a></li>
+  </ol></div>
+</div></section>
+</main>
+<footer class="ink"><p class="w foot">Take the data: <a href="data/underground-solution-sets.csv" download>all sets</a> and <a href="data/underground-solution-tracks.csv" download>all tracks</a>, as spreadsheets. An unofficial fan tribute, not made by or affiliated with RTRFM or the show’s presenters. Sleeve artwork belongs to the artists and labels.</p></footer>
+<section id="player" aria-label="Player"></section>
+<script src="data/sets.js"></script>
+<script src="data/audio.js"></script>
+<script src="data/quotes.js"></script>
+<script src="js/site.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

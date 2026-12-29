@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top artists and tracks, 2022–2025</title>
+<meta name="description" content="Bar charts of the artists and tracks played most across the last years of Underground Solution, 2022 to 2025, built from rows of record sleeves, most played first.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="w top"><a href="index.html">Underground Solution</a><a href="index.html#sets">Sets</a><a href="artists.html" aria-current=page>Artists</a><a href="labels.html">Labels</a><a href="genres.html">Genres</a><a href="index.html#history">History</a></header>
+<main>
+<div class="w intro"><div class="head"><h1>Artists they kept coming back to</h1><p class="years"><b>2022–2025 only</b> The show’s last years, not all 33</p></div><div class="lede"><p id="lede"></p><p id="span"></p></div></div>
+<section class="w chart"><div id="artists"></div></section><section class="w chart"><div class="split"><h2>Tracks played again</h2><p id="tracks-note"></p></div><div id="tracks"></div></section>
+</main>
+<div id="tip" hidden></div>
+<footer class="ink"><p class="w foot">Take the data: <a href="data/underground-solution-sets.csv" download>all sets</a> and <a href="data/underground-solution-tracks.csv" download>all tracks</a>, as spreadsheets. An unofficial fan tribute, not made by or affiliated with RTRFM or the show’s presenters. Sleeve artwork belongs to the artists and labels.</p></footer>
+<section id="player" aria-label="Player"></section>
+<script src="data/sets.js"></script>
+<script src="data/audio.js"></script>
+<script src="js/site.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>
