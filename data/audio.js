@@ -9,7 +9,7 @@ window.USOL_AUDIO = {
   files: {
     "1993-12-25-a": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/Ben%20Stinga%20-%20Strictly%20Rhythm%20on%20RTR%20FM%201993%20(Side%20A)%20(perthmixtapes.tumblr.com).mp3",
     "1993-12-25-b": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/Ben%20Stinga%20-%20Strictly%20Rhythm%20on%20RTR%20FM%201993%20(Side%20B)%20(perthmixtapes.tumblr.com).mp3",
-    "1995-12-02-1": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/Underground%20Solution,%201995-12-02.m4a",
+    "1995-12-23-1": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/Underground%20Solution,%201995-12-02.m4a",
     "greenwich": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/RTR%20FM%20Greenwich%2096-97.m4a",
   },
 };
