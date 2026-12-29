@@ -105,7 +105,7 @@ $("p-list").addEventListener("click", e => { e.preventDefault(); listed = true; 
 
 /* listeners, crew, finale */
 $("quotes").innerHTML = window.USOL_QUOTES.map(q => `<figure${q.big ? ' class="big"' : ""}><blockquote>${esc(q.text)}</blockquote><figcaption><b>${esc(q.who)}</b>, ${esc(q.when)}</figcaption></figure>`).join("");
-$("chips").innerHTML = [{ id: "", name: "Everyone" }, ...crewList].map(c => `<button data-who="${c.id}" aria-pressed="${!c.id}">${esc(first(c))}</button>`).join("");
+$("chips").innerHTML = [{ id: "", name: "Everyone" }, ...crewList, ...SETS.some(s => s.people.some(p => p.id === "stinga")) ? [{ id: "stinga", name: "Ben Stinga" }] : []].map(c => `<button data-who="${c.id}" aria-pressed="${!c.id}">${esc(first(c))}</button>`).join("");
 $("crew-note").textContent = `How many of these ${SETS.length} sets each of them is on.`;
 $("people").innerHTML = crewList.map(c => { const [aka, bio, src, links] = CREW[c.id]; return `<li><strong>${c.n}</strong><div><h3>${esc(c.name)}${aka ? `<span>, ${esc(aka)}</span>` : ""}</h3><p>${esc(bio)} ${src.map(n => `<a class="ref" href="#s${n}" aria-label="Source ${n}">[${n}]</a>`).join(" ")}${links.map(([t, u]) => ` <a href="${u}">${t}</a>`).join("")}</p><button data-who="${c.id}">Show ${esc(first(c))}’s sets</button></div></li>`; }).join("");
 $("finale").onclick = e => {

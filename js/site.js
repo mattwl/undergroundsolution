@@ -9,7 +9,8 @@ const USOL = (() => {
   const date = id => { if (byId[id]?.title) return byId[id].title; const [y, m, d] = id.split("-").map(Number); return `${d} ${MON[m - 1]} ${y}`; };
   const plural = (n, w) => `${n.toLocaleString("en-AU")} ${w}${n === 1 ? "" : "s"}`;
   const list = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
-  const first = p => p.id ? p.name.split(" ")[0] : p.name; // the crew go by first names
+  const SHORT = { ben: "Ben T", stinga: "Ben S" }; // two Bens hosted the show
+  const first = p => SHORT[p.id] || (p.id ? p.name.split(" ")[0] : p.name); // the crew go by first names
   const hosts = s => s.people.filter(p => p.role === "host"), guests = s => s.people.filter(p => p.role !== "host");
   const crew = s => hosts(s).length ? list(hosts(s).map(first)) : "Host not named";
   const clock = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
