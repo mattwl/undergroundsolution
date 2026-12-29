@@ -5,7 +5,7 @@
 // 2. One at a time: add the set (first column of the sets CSV) and the full URL under `files`.
 //    An entry here wins over `base`.
 window.USOL_AUDIO = {
-  base: "",
+  base: "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/",
   files: {
     "1993-12-25-a": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/Ben%20Stinga%20-%20Strictly%20Rhythm%20on%20RTR%20FM%201993%20(Side%20A)%20(perthmixtapes.tumblr.com).mp3",
     "1993-12-25-b": "https://pub-22c4df7980bd4023a4438afeccebfefc.r2.dev/Ben%20Stinga%20-%20Strictly%20Rhythm%20on%20RTR%20FM%201993%20(Side%20B)%20(perthmixtapes.tumblr.com).mp3",

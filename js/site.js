@@ -51,7 +51,7 @@ const USOL = (() => {
     if (s !== cur) load(s, at ?? 0);
     if (!audioUrl(s)) { message = "No MP3 linked yet"; if (at !== null) pending = at; return draw(); }
     if (at !== null) seek(at);
-    audio.play().catch(e => { if (e.name !== "AbortError") { message = "This MP3 couldn’t be played"; draw(); } });
+    audio.play().catch(e => { if (e.name !== "AbortError") { message ||= "The audio for this set isn’t up yet"; draw(); } });
   }
   const toggle = (s = cur) => s === cur && !audio.paused ? audio.pause() : play(s);
   function seek(t) {
@@ -84,7 +84,7 @@ const USOL = (() => {
   audio.addEventListener("loadedmetadata", () => { if (pending) { audio.currentTime = pending; pending = 0; } draw(); });
   audio.addEventListener("timeupdate", () => { if (Math.abs(audio.currentTime - saved) > 3) store.set("usol-pos", saved = audio.currentTime); });
   for (const e of ["timeupdate", "play", "pause", "ended", "seeked"]) audio.addEventListener(e, draw);
-  audio.addEventListener("error", () => { if (audio.getAttribute("src")) { message = "This MP3 couldn’t be loaded"; draw(); } });
+  audio.addEventListener("error", () => { if (audio.getAttribute("src")) { message = "The audio for this set isn’t up yet"; draw(); } });
   if ("mediaSession" in navigator) for (const [a, f] of [["play", () => play()], ["pause", () => audio.pause()], ["seekbackward", () => seek(position() - 30)], ["seekforward", () => seek(position() + 30)]]) try { navigator.mediaSession.setActionHandler(a, f); } catch {}
   // Carry playback across pages: remember that it was playing, and pick it up again where the browser allows.
   addEventListener("pagehide", () => { store.set("usol-on", audio.paused ? "" : "1"); if (audioUrl(cur)) store.set("usol-pos", position()); });
