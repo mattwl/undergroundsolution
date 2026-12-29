@@ -78,9 +78,11 @@ svg{width:18px;height:18px;display:block;flex:none;fill:currentColor}
 .crew li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;align-content:start;font-size:16px;line-height:1.45}
 .crew strong{font-size:44px;line-height:1;font-weight:500;letter-spacing:-.03em}.crew h3{font-size:20px;font-weight:600;line-height:1.25;margin-bottom:4px}.crew h3 span{font-size:16px;font-weight:400}
 .crew button{margin-top:6px;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.crew button:hover{color:var(--redink)}
+.contact{background:var(--paper);margin-bottom:0}.contact .w{display:flex;flex-wrap:wrap;gap:18px 60px;padding-block:64px}.contact h2{flex:1 1 280px}.contact .w>div{flex:2 1 520px;font-size:clamp(21px,2.1vw,27px);line-height:1.4}.contact p+p{margin-top:16px}.contact a{font-weight:600;font-size:clamp(14px,4.6vw,27px);white-space:nowrap}
+#contact+.src>div{border-top:0;padding-top:56px}
 .src{padding-block:0 60px;font-size:16px}.src>div{border-top:1px solid var(--board);padding-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px 60px}
 .src h2{font-size:28px;margin-bottom:14px}.src ol{list-style:decimal;padding-left:24px}.src li{padding:5px 0}.src li:target{background:#fff}.src p+p{margin-top:10px}
-.foot{padding-block:26px;font-size:15px}.foot:not(:last-child){padding-bottom:0;font-size:17px}.foot+.foot{padding-top:12px}.foot a{overflow-wrap:anywhere}
+.foot{padding-block:26px;font-size:15px}
 
 .chart{padding-bottom:56px}.chart+.chart{border-top:1px solid var(--board);padding-top:44px}
 .row{border-bottom:5px solid var(--board)}
