@@ -28,12 +28,17 @@ const USOL = (() => {
     <div class="seek"><span id="p-now"></span><input id="p-seek" type="range" min="0" value="0" step="1" aria-label="Position in the set"><span id="p-len"></span></div>
     <audio id="audio" preload="none"></audio></div>`;
   const audio = $("audio"), listeners = [];
-  let cur = byId[store.get("usol-set")] || byId["2022-05-14"] || SETS[0], pending = 0, message = "", saved = 0;
+  // Go back to a set they were part-way through, or one picked on this visit. Otherwise start anywhere.
+  const visit = { get() { try { return sessionStorage.getItem("usol-pick"); } catch { return null; } }, set(id) { try { sessionStorage.setItem("usol-pick", id); } catch {} } };
+  const any = a => a[Math.floor(Math.random() * a.length)], half = byId[store.get("usol-set")];
+  const known = half && audioUrl(half) && +store.get("usol-pos") > 0 ? half : byId[visit.get()];
+  let cur = known || any(SETS.filter(s => s.cover)), pending = 0, message = "", saved = 0;
   const length = () => Number.isFinite(audio.duration) ? audio.duration : cur.duration;
   const position = () => audio.readyState && !pending ? audio.currentTime : pending;
 
-  function load(s, at = 0) {
+  function load(s, at = 0, start) {
     audio.pause();
+    if (!start) visit.set(s.id);
     cur = s; message = ""; pending = at;
     const url = audioUrl(s);
     if (url) audio.src = url; else { audio.removeAttribute("src"); audio.load(); }
@@ -84,9 +89,9 @@ const USOL = (() => {
   // Carry playback across pages: remember that it was playing, and pick it up again where the browser allows.
   addEventListener("pagehide", () => { store.set("usol-on", audio.paused ? "" : "1"); if (audioUrl(cur)) store.set("usol-pos", position()); });
   const resume = store.get("usol-on"), at = audioUrl(cur) ? +store.get("usol-pos") || 0 : 0;
-  load(cur, at);
+  load(cur, at, true);
   if (resume && audioUrl(cur)) audio.play().catch(() => {});
 
-  return { SETS, byId, $, esc, date, plural, list, first, hosts, guests, crew, clock, icon, colour, inkOn, audioUrl, load, play, toggle,
+  return { SETS, byId, any, fresh: !known, $, esc, date, plural, list, first, hosts, guests, crew, clock, icon, colour, inkOn, audioUrl, load, play, toggle,
     onChange: f => { listeners.push(f); f(); }, get cur() { return cur; }, get playing() { return !audio.paused; }, get at() { return position(); } };
 })();

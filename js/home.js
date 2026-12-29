@@ -25,7 +25,7 @@ const crewList = Object.keys(CREW).map(id => ({ id, name: SETS.flatMap(s => s.pe
 const year = s => s.year || s.id.slice(0, 4);
 const tabOf = s => /^199/.test(year(s)) ? "1990s" : year(s); // the 90s share one marker, so their spines carry the year
 const spineText = s => tabOf(s) === year(s) || date(s.id).includes(year(s)) ? date(s.id) : `${year(s)}, ${date(s.id)}`;
-let open = USOL.cur, who = "", listed = true;
+let open = USOL.cur, who = "", listed = false; // the tracklist opens with the first record someone picks
 const box = $("chosen");
 function shelf() {
   $("shelf").innerHTML = SETS.map((s, i) => {
@@ -112,5 +112,12 @@ $("finale").onclick = e => {
   $("sc").innerHTML = `<iframe title="The finalé on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent("https://soundcloud.com/rtrfm-92-1/33-years-of-underground-solution-the-finale")}&color=%23e2311d&auto_play=true"></iframe>`;
   if (USOL.playing) USOL.toggle(); e.currentTarget.remove();
 };
-shelf(); chosen(); USOL.onChange(state); route();
+shelf();
+if (USOL.fresh && !byId[location.hash.slice(5)]) {
+  // Nothing picked yet: pull out a random record, from the shelves in view so its sleeve is seen.
+  const slots = [...$("shelf").querySelectorAll("[data-id]")], end = innerHeight - $("player").offsetHeight - 120;
+  const near = slots.filter((e, i) => i < 24 || e.getBoundingClientRect().top < end).map(e => byId[e.dataset.id]).filter(s => s.cover);
+  open = USOL.any(near); USOL.load(open, 0, true); shelf();
+}
+chosen(); USOL.onChange(state); route();
 }
