@@ -2,6 +2,8 @@
 const { SETS, byId, $, esc, date, plural, list, first, hosts, guests, crew, clock, icon, colour, inkOn, audioUrl } = USOL;
 // DJ name, bio, source numbers from the page, links to where the bio came from.
 const CREW = {
+  stinga: ["the founder", "Started the show in 1991, pioneered this sound on Perth radio, and sold the records too, at his shop, Purveyor. The crew who followed call him a “legend of the Perth scene”, and the one who introduced them to the music.",
+    [2, 6, 9], []],
   simon: ["Spesh", "The builder. Made RTRFM’s old website and the playlist system that let listeners go back and find a song. On air, roams from jazz to dub to UK bass.",
     [], [["Scenestr", "https://scenestr.com.au/music/celebrating-rtrfm-s-40th-anniversary-interview-with-eskimo-joe-s-stu-macleod"]]],
   josh: ["Amphibia", "Got hooked in the early days of dubstep, “the fresh kind”, and the love only grew. A few guest slots on RTRFM led to a regular spot, sharing music on air or behind a mixer.",
@@ -105,9 +107,10 @@ $("p-list").addEventListener("click", e => { e.preventDefault(); listed = true; 
 
 /* listeners, crew, finale */
 $("quotes").innerHTML = window.USOL_QUOTES.map(q => `<figure${q.big ? ' class="big"' : ""}><blockquote>${esc(q.text)}</blockquote><figcaption><b>${esc(q.who)}</b>, ${esc(q.when)}</figcaption></figure>`).join("");
-$("chips").innerHTML = [{ id: "", name: "Everyone" }, ...crewList, ...SETS.some(s => s.people.some(p => p.id === "stinga")) ? [{ id: "stinga", name: "Ben Stinga" }] : []].map(c => `<button data-who="${c.id}" aria-pressed="${!c.id}">${esc(first(c))}</button>`).join("");
+$("chips").innerHTML = [{ id: "", name: "Everyone" }, ...crewList].map(c => `<button data-who="${c.id}" aria-pressed="${!c.id}">${esc(first(c))}</button>`).join("");
 $("crew-note").textContent = `How many of these ${SETS.length} sets each of them is on.`;
-$("people").innerHTML = crewList.map(c => { const [aka, bio, src, links] = CREW[c.id]; return `<li><strong>${c.n}</strong><div><h3>${esc(c.name)}${aka ? `<span>, ${esc(aka)}</span>` : ""}</h3><p>${esc(bio)} ${src.map(n => `<a class="ref" href="#s${n}" aria-label="Source ${n}">[${n}]</a>`).join(" ")}${links.map(([t, u]) => ` <a href="${u}">${t}</a>`).join("")}</p><button data-who="${c.id}">Show ${esc(first(c))}’s sets</button></div></li>`; }).join("");
+// The founder leads, then the crew by number of sets.
+$("people").innerHTML = [...crewList].sort((a, b) => (b.id === "stinga") - (a.id === "stinga")).map(c => { const [aka, bio, src, links] = CREW[c.id]; return `<li><strong>${c.n}</strong><div><h3>${esc(c.name)}${aka ? `<span>, ${esc(aka)}</span>` : ""}</h3><p>${esc(bio)} ${src.map(n => `<a class="ref" href="#s${n}" aria-label="Source ${n}">[${n}]</a>`).join(" ")}${links.map(([t, u]) => ` <a href="${u}">${t}</a>`).join("")}</p><button data-who="${c.id}">Show ${esc(first(c))}’s sets</button></div></li>`; }).join("");
 $("finale").onclick = e => {
   $("sc").innerHTML = `<iframe title="The finalé on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent("https://soundcloud.com/rtrfm-92-1/33-years-of-underground-solution-the-finale")}&color=%23e2311d&auto_play=true"></iframe>`;
   if (USOL.playing) USOL.toggle(); e.currentTarget.remove();
